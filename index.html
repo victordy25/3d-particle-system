@@ -22,12 +22,15 @@
       top: 20px;
       right: 20px;
       width: 280px;
-      background: rgba(10, 10, 30, 0.75);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      background: rgba(10, 10, 30, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 24px;
+      padding-top: 0;
       z-index: 10;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
                   opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -39,12 +42,62 @@
       pointer-events: none;
     }
 
-    #controls h2 {
+    /* Scrollbar styling */
+    #controls::-webkit-scrollbar { width: 4px; }
+    #controls::-webkit-scrollbar-track { background: transparent; }
+    #controls::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    /* Panel header (sticky toggle area) */
+    .panel-header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0 14px;
+      background: rgba(10, 10, 30, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .panel-header h2 {
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.5px;
-      margin-bottom: 20px;
       color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .panel-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .panel-close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    #controls h2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      color: rgba(255, 255, 255, 0.7);
     }
 
     .control-group {
@@ -152,27 +205,123 @@
       position: fixed;
       top: 20px;
       right: 20px;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: rgba(10, 10, 30, 0.75);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 18px;
+      background: rgba(10, 10, 30, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
       cursor: pointer;
       z-index: 11;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.3s;
-      opacity: 0;
-      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    #toggle-btn.visible {
-      opacity: 1;
-      pointer-events: all;
+    #toggle-btn:hover {
+      background: rgba(124, 106, 255, 0.2);
+      border-color: rgba(124, 106, 255, 0.4);
+      color: #fff;
+    }
+
+    #toggle-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+    }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 600px) {
+      #controls {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 65vh;
+        border-radius: 20px 20px 0 0;
+        padding: 20px;
+        padding-top: 0;
+        transform: translateY(0);
+      }
+
+      #controls.hidden {
+        transform: translateY(100%);
+        opacity: 1;
+      }
+
+      .panel-header {
+        padding: 14px 0 10px;
+        position: sticky;
+        top: 0;
+      }
+
+      /* Drag handle for mobile */
+      .panel-header::before {
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 36px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .mode-buttons {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .mode-btn {
+        padding: 10px 0;
+        font-size: 13px;
+      }
+
+      input[type="range"] {
+        height: 6px;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 20px;
+        height: 20px;
+      }
+
+      .color-swatch {
+        width: 34px;
+        height: 34px;
+      }
+
+      .color-presets {
+        justify-content: center;
+      }
+
+      #toggle-btn {
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 22px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      #stats {
+        bottom: 16px;
+        left: 16px;
+        font-size: 11px;
+      }
+
+      #hint {
+        bottom: 80px;
+        font-size: 12px;
+      }
     }
 
     /* Stats */
@@ -203,7 +352,10 @@
 <body>
 
 <div id="controls">
-  <h2>PARTICLE CONTROLS</h2>
+  <div class="panel-header" id="panel-header">
+    <h2 style="margin:0;">PARTICLE CONTROLS</h2>
+    <button class="panel-close-btn" id="panel-close">&times;</button>
+  </div>
 
   <div class="mode-buttons">
     <button class="mode-btn active" data-mode="orbit">Orbit</button>
@@ -250,7 +402,7 @@
   </div>
 </div>
 
-<button id="toggle-btn">☰</button>
+<button id="toggle-btn" class="hidden">☰</button>
 <div id="stats"></div>
 <div id="hint">마우스를 움직이거나 클릭하여 파티클과 상호작용하세요</div>
 
@@ -677,17 +829,31 @@ setTimeout(() => {
    ─────────────────────────────────────────── */
 const controlsPanel = document.getElementById('controls');
 const toggleBtn = document.getElementById('toggle-btn');
+const panelClose = document.getElementById('panel-close');
 
-toggleBtn.addEventListener('click', () => {
+function openPanel() {
   controlsPanel.classList.remove('hidden');
-  toggleBtn.classList.remove('visible');
-});
+  toggleBtn.classList.add('hidden');
+}
 
-// Close panel button (double-click header)
-controlsPanel.querySelector('h2').addEventListener('dblclick', () => {
+function closePanel() {
   controlsPanel.classList.add('hidden');
-  toggleBtn.classList.add('visible');
-});
+  toggleBtn.classList.remove('hidden');
+}
+
+toggleBtn.addEventListener('click', openPanel);
+panelClose.addEventListener('click', closePanel);
+
+// Swipe down to close on mobile
+let touchStartY = 0;
+controlsPanel.addEventListener('touchstart', (e) => {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+controlsPanel.addEventListener('touchend', (e) => {
+  const deltaY = e.changedTouches[0].clientY - touchStartY;
+  if (deltaY > 60) closePanel();
+}, { passive: true });
 
 // Sliders
 function bindSlider(id, prop, display, transform = (v) => v) {
